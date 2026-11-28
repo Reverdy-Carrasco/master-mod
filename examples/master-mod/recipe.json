@@ -1,11 +1,12 @@
 {
-  "about": "master-output: port of the static LDR patch `master_final_v2` to a single open-field pack, with a custom master.svg carried as a picture. Fourteen places of the firmware (Master-page encoder remap + Shift-link, L/R post-makeup) plus the matching display. Note: the ???12 dBFS threshold change of master_final_v2 has been dropped since v2, the four drive stages now keep their stock ???6 dBFS threshold.",
+  "about": "master-output: port of the static LDR patch `master_final_v2` to a single open-field pack, with a custom master.svg carried as a picture. Fourteen places of the firmware (Master-page encoder remap + Shift-link, L/R post-makeup) plus the matching display. Version 3 adds the Master-page encoder clicks through an input function of level 2 (no place of the firmware): reset to default and back, as on the EQ page, with shift linking L and R. Note: the ???12 dBFS threshold change of master_final_v2 has been dropped since v2, the four drive stages now keep their stock ???6 dBFS threshold.",
   "name": "master mod",
-  "version": 1,
+  "version": 3,
   "interface": 1,
   "build": "build_m1_master_mod",
   "sources": [
     "examples/master-mod/master-mod.s", "examples/master-mod/master-mod.cpp",
+    "examples/master-mod/master-mod-input.cpp",
     "examples/master-mod/master-mod_table.s",
     "examples/master-mod/master-mod_pictures.s",
     "examples/master-mod/master-mod_card.s"
@@ -18,10 +19,11 @@
     { "name": "signalflow.svg", "file": "examples/master-mod/signalflow.svg.make" }
   ],
   "card": {
-    "level": 1,
+    "level": 2,
     "frame": "master_mod_frame",
     "pick": "master_mod_pick",
-    "pictures": true
+    "pictures": true,
+    "input": "master_mod_input"
   },
   "marks": [],
   "named": true,
