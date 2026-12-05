@@ -1,94 +1,46 @@
-# master mod v4 — SVG update for the SHIFT dim
+# master mod v4 — SHIFT dim of the DRIVE and RELEASE labels
 
-Short, concrete: what to add to `svg-kit/master-custom.svg`, how to regenerate
-`master.svg.make`, how to rebuild the pack on Bootcamp.
+`master.svg.make` on this branch already carries the four SVG groups that the
+v4 frame function toggles. Nothing to edit by hand before building.
 
-## Why
+## What the picture now carries
 
-v4 wakes `master_mod_frame` and drives the following mechanism:
+Two parallel pairs of SVG groups, in document order (muted first so the vivid
+paths draw on top for the one frame before `master_mod_frame` runs for the
+first time):
 
-- when SHIFT is held on the Master page, the DRIVE and RELEASE visuals look
-  muted (dim stroke instead of vivid stroke);
-- when SHIFT is released, they go back to vivid.
-
-The dim colours come straight from the unit's `content/display/palette.svg`:
-
-| What | Vivid stroke | Muted stroke |
+| id | role | strokes |
 |---|---|---|
-| Blue encoder (DRIVE value) | `darkblue`   `#2B4261` | `offblue`  `#0E1C26` |
-| Ochre encoder (RELEASE value) | `brown_1_` `#8A653C` | `offbrown` `#29221D` |
+| `shift_muted_ochre` | copy of the RELEASE label | `#29221D` (palette `offbrown`) |
+| `shift_vivid_ochre` | the original `textreleaseknob` group | `#8A653C` (palette `brown_1_`) |
+| `shift_muted_blue`  | copy of the DRIVE label   | `#0E1C26` (palette `offblue`) |
+| `shift_vivid_blue`  | the original `textdriveknob_…` group | `#4878A8` (palette blue tone) |
 
-These are the exact two pairs the stock firmware swaps between on the mixer
-page when a track is muted with SHIFT+T1 / SHIFT+T2. No colour of our own, no
-reverse: we copy-paste the palette names.
+The four groups wrap only the `textdriveknob_…` and `textreleaseknob` label
+glyphs — they are the only places where the DRIVE / RELEASE colours appear in
+master-custom.svg, so wrapping them is the full scope of the dim. The dynamic
+value digits that the firmware draws on the Master page stay untouched and
+keep updating; what dims under SHIFT is the knob-side label (the small "3"
+and "2" glyphs next to each knob), which is exactly the visual grammar the
+stock firmware uses on the mixer page for muted tracks.
 
-The mechanism uses `op1f_show` (the only runtime visibility control the base
-exposes — it has no runtime fill setter, which is why we need two
-pre-baked variants). The frame function toggles two parallel groups per
-encoder, by id.
+## Behaviour
 
-## What to add to `svg-kit/master-custom.svg`
+- Master page, SHIFT not held → the DRIVE and RELEASE labels are vivid, same
+  colours as v3.
+- Master page, SHIFT held → the two labels drop to the palette's `offblue` /
+  `offbrown` stroke. The L and R labels (gray and red in our remap) stay
+  bright, because SHIFT+gray and SHIFT+red still do something (link L and R).
+- SHIFT+blue and SHIFT+ochre: still inert, as in v3. The dim is the visual
+  cue for that.
+- Dynamic DRIVE / RELEASE value digits: unchanged. They keep tracking the
+  value as the encoder turns, whatever the SHIFT state. Since turning blue /
+  ochre with SHIFT does nothing, the live value doesn't drift away from what
+  the muted-label area shows.
 
-Four groups, by id, that the frame function will toggle:
+## Rebuild on Bootcamp
 
-- `shift_vivid_blue`  — everything that should be visible on the blue encoder side (DRIVE) while SHIFT is **not** held. Contains the vivid-stroke paths.
-- `shift_muted_blue`  — the same visual, same geometry, with dim stroke. Visible while SHIFT **is** held.
-- `shift_vivid_ochre` — same for the ochre encoder (RELEASE), vivid.
-- `shift_muted_ochre` — same for the ochre encoder (RELEASE), dim.
-
-Practical structure, kept identical on both sides of a pair:
-
-```xml
-<!-- Blue encoder (DRIVE) -->
-<g id="shift_vivid_blue">
-  <!-- every vivid-stroke element you want to dim on SHIFT: label, decoration,
-       any stroked path tied to the DRIVE value's identity. Use stroke="#2B4261"
-       (darkblue) throughout. -->
-</g>
-<g id="shift_muted_blue">
-  <!-- bit-for-bit copies of the same shapes at the same coordinates, but with
-       stroke="#0E1C26" (offblue). -->
-</g>
-
-<!-- Ochre encoder (RELEASE) -->
-<g id="shift_vivid_ochre">
-  <!-- stroke="#8A653C" (brown_1_) throughout. -->
-</g>
-<g id="shift_muted_ochre">
-  <!-- stroke="#29221D" (offbrown) throughout. -->
-</g>
-```
-
-Three practical points:
-
-1. **Document order**: put the vivid groups **after** the muted groups so that,
-   while the frame function hasn't run yet (the very first frame after the page
-   opens), the vivid version wins visually and nothing flashes dim on load.
-2. **What to put inside each pair**: the simplest and safest is to dim things
-   the firmware does **not** rewrite each frame — the DRIVE / RELEASE labels
-   (the words, not the live numbers), the little colour bar under the knob if
-   you have one, any decorative stroke that carries the identity colour. Adding
-   the dynamic numeric digits to the pair is possible but needs care (the base
-   has no API to read back what text the firmware wrote into a placeholder, so
-   you'd have to mirror the value yourself); leave it out for v4 if the goal is
-   just the SHIFT cue.
-3. **Don't move / rename** any node id that already exists in the current
-   master-custom.svg. The firmware looks the encoder-value placeholders up by
-   the stock names, and master mod's whole picture mechanism relies on that.
-
-## Regenerate the picture `.make` on Bootcamp
-
-In your `open-field` checkout at the release that targets firmware 1.7.3:
-
-```powershell
-python svg-kit\make_builder.py svg-kit\master-stock.svg svg-kit\master-custom.svg master.svg examples\master-mod\master.svg.make
-```
-
-(`signalflow.svg.make` is unchanged in v4 — don't regenerate it.)
-
-## Rebuild the pack
-
-Same recipe as v3, with the version bumped (already done in `recipe.json`):
+Same sequence as v3, with the new `.make` already in place:
 
 ```powershell
 python -I tools\table_build.py --profile examples\master-mod\profile.json --all
@@ -108,36 +60,28 @@ Expected `check` output:
 - `works with: sidechain (interface 2)`
 - `wants: op1f_level_2, op1f_duck_screen (optional)`
 
+## How `master.svg.make` was built
+
+The custom SVG was produced by the Python script `svg-kit/make_builder.py`
+from the master-mod repo (same approach as v3): `difflib.SequenceMatcher` over
+stock vs custom, writing a P2 `.make` with `c` (copy from stock) and `a`
+(literal bytes of ours) commands. Validated with open-field's own
+`tools/picture_make.py check` — exit 0 — and by round-tripping through
+`tools/picture_make.py make` against the stock `master.svg` to confirm the
+reconstructed picture matches the custom SVG byte-for-byte.
+
+If you ever need to regenerate from a modified custom SVG, the same logic
+runs here:
+
+```powershell
+python svg-kit\make_builder.py svg-kit\master-stock.svg svg-kit\master-custom.svg master.svg examples\master-mod\master.svg.make
+```
+
 ## Install and try
 
-Drop the new `out/master mod.pack` into `user/pk/` of the Field, reboot.
+Drop the new `out\master mod.pack` into `user/pk/` of the Field, reboot.
 
-- Master page, SHIFT **not** held → vivid DRIVE and RELEASE visuals, exactly like v3.
-- Master page, SHIFT held → DRIVE and RELEASE visuals go to the palette's
-  muted tone (same visual grammar as a muted mixer track).
-- SHIFT+blue, SHIFT+ochre: still do nothing, as in v3 (the dim is the cue).
-- SHIFT+grey, SHIFT+red: still link L and R, as in v3.
-- Any other page / screen: unchanged, strictly stock.
-
-## If the dim doesn't show up
-
-Three honest failure modes to check:
-
-1. The pack loads but nothing dims on SHIFT → the frame-function symbols are
-   there but the picture doesn't carry the four groups yet (or they're named
-   differently). `op1f_node` returns 0 on each lookup and `master_mod_frame`
-   silently does nothing. Check the ids in `svg-kit/master-custom.svg` and
-   regenerate `master.svg.make`.
-2. The pack is rejected at boot → check the log for `wants:
-   op1f_level_2 not found` or similar. If so the build3 step was against the
-   wrong toolchain; rebuild against the same open-field release as v3.
-3. The pack loads, dim fires, but the vivid version keeps showing underneath →
-   the two groups aren't at the same geometry, or the vivid group is drawn
-   **before** the muted one (fix document order as described above).
-
-## v3 fallback
-
-If anything goes wrong in testing, delete `out/master mod.pack` from `user/pk/`,
-drop the v3 `out/master mod.pack` (`sha256 421aea3a…`, 3656 bytes, from
-`main`) in its place, reboot. Nothing was pushed to `main`; the v4 branch stays
-private to your checkout and GitHub until you say otherwise.
+If anything looks off visually (double labels drawn, dim not showing, flash
+on page open), delete the pack, drop the v3 `out\master mod.pack` (from
+`main`, sha256 `421aea3a…`, 3656 bytes) back in its place, reboot. `main`
+is intact.
