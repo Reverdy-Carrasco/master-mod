@@ -8,19 +8,25 @@
 // that, mirroring what the firmware does on the mixer page when a track is
 // muted with SHIFT+T1 / SHIFT+T2.
 //
-// Mechanism: the master.svg picture carries two parallel groups per encoder,
-// identical geometry, different stroke colour from the unit's palette.svg:
-//   shift_vivid_blue  (stroke `darkblue`   #2B4261) + shift_muted_blue  (stroke `offblue`  #0E1C26)
-//   shift_vivid_ochre (stroke `brown_1_`   #8A653C) + shift_muted_ochre (stroke `offbrown` #29221D)
+// Mechanism: the master.svg picture carries two extra top-level siblings next
+// to the stock textreleaseknob and textdriveknob_... groups:
+//   textreleaseknob      (stock, stroke `brown_1_` #8A653C) <-> shift_muted_ochre (stroke `offbrown` #29221D)
+//   textdriveknob_...    (stock, stroke blue       #4878A8) <-> shift_muted_blue  (stroke `offblue`  #0E1C26)
 // The frame function below toggles their visibility via op1f_show, driven by
 // the shift-held flag that master_mod_input writes on every event.
+//
+// v4.1 note: an earlier v4 wrapped the two stock knob groups inside new
+// shift_vivid_* wrappers, which moved them out of the SVG's top level and
+// made a non-recursive first_node() lookup inside the firmware miss them,
+// crashing in rapidxml (../te-agg/.../rapidxml.hpp:1413). v4.1 leaves the
+// stock knob groups at the top level untouched and only adds siblings.
 //
 // See examples/master-mod/README-v4-svg.md for the SVG structure expected by
 // this frame function and the exact dim colours taken from palette.svg.
 //
-// Degrades gracefully: if the master.svg picture doesn't carry the groups yet
-// (for instance a v4 pack loaded alongside an old master.svg.make), op1f_node
-// returns 0 on each lookup and the frame does nothing — v3 visual.
+// Degrades gracefully: if the master.svg picture doesn't carry the muted
+// siblings (for instance a v4.1 pack loaded alongside an old master.svg.make),
+// op1f_node returns 0 on each lookup and the frame does nothing — v3 visual.
 
 #include "build_m2_card.h"
 
@@ -57,13 +63,20 @@ extern "C" const char* master_mod_pick(const char* name) {
 // op1f_show are allowed (master_mod_input, which runs on the key thread, may
 // not touch the firmware at all — that's why the shift flag goes through a
 // mutable global).
+// The vivid blue group is the stock SVG's textdriveknob_... whose id carries
+// the long Illustrator-generated suffix. It's the same suffix in stock and
+// custom master.svg: preserved by our picture_make copy that keeps that
+// stretch of the stock as-is, so hardcoding it is safe.
+static const char DRIVE_KNOB_ID[] =
+    "textdriveknob_00000161589593119777048110000013153570563992934075_";
+
 extern "C" void master_mod_frame(const Op1fFrame*) {
     void* doc = op1f_screen(41);  // the Master page's document; 0 until it exists
     if (!doc) return;
 
-    void* vivid_blue  = op1f_node(doc, "shift_vivid_blue");
+    void* vivid_blue  = op1f_node(doc, DRIVE_KNOB_ID);
     void* muted_blue  = op1f_node(doc, "shift_muted_blue");
-    void* vivid_ochre = op1f_node(doc, "shift_vivid_ochre");
+    void* vivid_ochre = op1f_node(doc, "textreleaseknob");
     void* muted_ochre = op1f_node(doc, "shift_muted_ochre");
 
     int shift = master_mod_shift_held;

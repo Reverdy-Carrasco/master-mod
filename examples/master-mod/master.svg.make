@@ -1,5 +1,5 @@
 op1f picture 2
-size 37467
+size 37404
 from master.svg 36106 29edf750
 c 0 0 14567
 a 30
@@ -113,59 +113,27 @@ a 29
 c 0 19848 7770
 a 30
  transform="translate(-360,0)"
-c 0 27618 2713
-a 8
-shift_mu
-c 0 30331 2
-a 5
-d_och
-c 0 30335 2
-c 0 30346 1
-a 5
->
-<g 
-c 0 30347 5
-c 0 30415 38
-c 0 30455 1
-a 3
-922
-c 0 30457 1
+c 0 27618 2729
 a 1
-D
+ 
+c 0 30347 106
+a 3
+8A6
+c 0 30454 1
+a 2
+3C
 c 0 30459 47
 a 1
 6
 c 0 30508 120
-c 0 30630 1
 a 3
-922
-c 0 30632 1
-a 1
-D
+8A6
+c 0 30629 1
+a 2
+3C
 c 0 30634 47
-a 11
-85.7,162.5c
-c 0 30681 1
-a 50
-.8,0,8.8-3.9,8.8-8.8
-				s-3.9-8.8-8.8-8.8h-10.5c-
-c 0 30682 1
-a 625
-.8,0-8.8,3.9-8.8,8.8"/>
-		</g>
-	</g>
-	
-		<path fill="none" stroke="#29221D" stroke-width="2" stroke-linecap="square" d="
-		M31.4,155.5c0-5.9,4.8-10.5,10.7-10.5h6.8c5.9,0,10.7,4.6,10.7,10.5c0,4.8-2.4,7-7.5,9.9l-20.5,12.8v1.8h28"/>
-</g>
-</g>
-<g id="shift_vivid_ochre">
-<g id="textreleaseknob" >
-	<g id="_x33__00000115478312842668049800000012872623247470203836_">
-		<g>
-			<path fill="none" stroke="#8A653C" stroke-width="2" stroke-linecap="square" d="M66.4,171.2c0,4.8,3.9,8.8,8.8,8.8h10.5
-				c4.8,0,8.8-3.9,8.8-8.8s-3.9-8.8-8.8-8.8h-10.5"/>
-			<path fill="none" stroke="#8A653C" stroke-width="2" stroke-linecap="square" d="M8
+a 1
+8
 c 0 30683 193
 a 3
 8A6
@@ -173,58 +141,29 @@ c 0 30877 1
 a 2
 3C
 c 0 30882 51
-c 0 30934 111
+c 0 30934 183
 a 1
-/
-c 0 31045 1
-c 0 31117 2
-c 0 31120 7
-a 5
-shift
-c 0 31127 1
-a 5
-muted
-c 0 31131 1
-a 4
-blue
-c 0 31184 1
-a 10
->
-<g >
-	<g
-c 0 31185 38
-a 6
-0E1C26
+ 
+c 0 31117 106
+a 2
+48
+c 0 31223 1
+c 0 31227 2
+a 1
+8
 c 0 31229 47
 a 1
 6
 c 0 31278 119
-a 6
-0E1C26
+a 2
+48
+c 0 31397 1
+c 0 31401 2
+a 1
+8
 c 0 31403 47
-a 10
-85.7,62.5c
-c 0 31450 1
-a 50
-.8,0,8.8-3.9,8.8-8.8
-				s-3.9-8.8-8.8-8.8h-10.5c-
-c 0 31451 1
-a 671
-.8,0-8.8,3.9-8.8,8.8"/>
-		</g>
-	</g>
-	
-		<path fill="none" stroke="#0E1C26" stroke-width="2" stroke-linecap="square" d="
-		M31.4,55.5c0-5.9,4.8-10.5,10.7-10.5h6.8c5.9,0,10.7,4.6,10.7,10.5c0,4.8-2.4,7-7.5,9.9l-20.5,12.8V80h28"/>
-</g>
-</g>
-<g id="shift_vivid_blue">
-<g id="textdriveknob_00000161589593119777048110000013153570563992934075_" >
-	<g id="_x33__00000182507498381050871330000011627460662669216430_">
-		<g>
-			<path fill="none" stroke="#4878A8" stroke-width="2" stroke-linecap="square" d="M66.4,71.2c0,4.8,3.9,8.8,8.8,8.8h10.5
-				c4.8,0,8.8-3.9,8.8-8.8s-3.9-8.8-8.8-8.8h-10.5"/>
-			<path fill="none" stroke="#4878A8" stroke-width="2" stroke-linecap="square" d="M8
+a 1
+8
 c 0 31452 192
 a 2
 48
@@ -234,8 +173,37 @@ a 1
 8
 c 0 31650 51
 c 0 31702 101
-a 5
+a 1201
 >
+</g>
+<g id="shift_muted_ochre">
+<g >
+	<g>
+		<g>
+			<path fill="none" stroke="#29221D" stroke-width="2" stroke-linecap="square" d="M66.4,171.2c0,4.8,3.9,8.8,8.8,8.8h10.5
+				c4.8,0,8.8-3.9,8.8-8.8s-3.9-8.8-8.8-8.8h-10.5"/>
+			<path fill="none" stroke="#29221D" stroke-width="2" stroke-linecap="square" d="M85.7,162.5c4.8,0,8.8-3.9,8.8-8.8
+				s-3.9-8.8-8.8-8.8h-10.5c-4.8,0-8.8,3.9-8.8,8.8"/>
+		</g>
+	</g>
+	
+		<path fill="none" stroke="#29221D" stroke-width="2" stroke-linecap="square" d="
+		M31.4,155.5c0-5.9,4.8-10.5,10.7-10.5h6.8c5.9,0,10.7,4.6,10.7,10.5c0,4.8-2.4,7-7.5,9.9l-20.5,12.8v1.8h28"/>
+</g>
+</g>
+<g id="shift_muted_blue">
+<g >
+	<g>
+		<g>
+			<path fill="none" stroke="#0E1C26" stroke-width="2" stroke-linecap="square" d="M66.4,71.2c0,4.8,3.9,8.8,8.8,8.8h10.5
+				c4.8,0,8.8-3.9,8.8-8.8s-3.9-8.8-8.8-8.8h-10.5"/>
+			<path fill="none" stroke="#0E1C26" stroke-width="2" stroke-linecap="square" d="M85.7,62.5c4.8,0,8.8-3.9,8.8-8.8
+				s-3.9-8.8-8.8-8.8h-10.5c-4.8,0-8.8,3.9-8.8,8.8"/>
+		</g>
+	</g>
+	
+		<path fill="none" stroke="#0E1C26" stroke-width="2" stroke-linecap="square" d="
+		M31.4,55.5c0-5.9,4.8-10.5,10.7-10.5h6.8c5.9,0,10.7,4.6,10.7,10.5c0,4.8-2.4,7-7.5,9.9l-20.5,12.8V80h28"/>
 </g
 c 0 31803 3469
 a 1
