@@ -174,11 +174,7 @@ op1f_master_bittgl_room:
     .space 20
 .size op1f_master_bittgl_room, .-op1f_master_bittgl_room
 
-/* --- Minimal frame function (required by card level 1) --- */
-.text
-.align 2
-.global master_mod_frame
-.type master_mod_frame, STT_FUNC
-master_mod_frame:
-    RTS;
-.size master_mod_frame, .-master_mod_frame
+/* master_mod_frame moved to C++ (master-mod.cpp) in v4: it drives the SHIFT-held
+ * dim of the DRIVE and RELEASE visuals through op1f_show on the master.svg nodes
+ * shift_vivid_blue / shift_muted_blue / shift_vivid_ochre / shift_muted_ochre.
+ */

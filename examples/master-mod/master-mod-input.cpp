@@ -44,6 +44,13 @@ static const i32 DEFAULT_DRIVE = 0x20000000;
 extern "C" i32 master_mod_click_saved[4];
 i32 master_mod_click_saved[4] = { DEFAULT_LR, DEFAULT_LR, DEFAULT_DRIVE, 0 };
 
+// Shift-held tracker, written on every event received here and read by master_mod_frame
+// (see master-mod.cpp). The frame function uses it to dim the DRIVE and RELEASE visuals
+// when SHIFT is held — a purely cosmetic signal that SHIFT+blue / SHIFT+ochre are inert.
+// A plain mutable global like master_mod_click_saved; RAM only.
+extern "C" int master_mod_shift_held;
+int master_mod_shift_held = 0;
+
 static void toggle(volatile i32* v, int i, i32 def) {
     i32 now = v[i];
     if (now == def) {
@@ -77,6 +84,12 @@ static void follow(volatile i32* v, int other) {
 extern "C" int master_mod_input(const Op1fInput* e) OP1F_NAMED("master_mod_input");
 
 extern "C" int master_mod_input(const Op1fInput* e) {
+    // Track shift on EVERY event the base hands us, before any filter.
+    // Same disjunction as the body's local `shift` test below: e->shift reflects
+    // the current held state on most events, and OP1F_DOWN_SHIFT is the one
+    // edge case where shift goes high with this very event.
+    master_mod_shift_held = (e->what == (u32)OP1F_DOWN_SHIFT || e->shift != 0) ? 1 : 0;
+
     if (e->key < (u32)KEY_CLICK_FIRST || e->key >= (u32)(KEY_CLICK_FIRST + KNOBS)) return 0;   // a turn's key is 0..3
     if (e->what == (u32)OP1F_UP) return 1;            // the up of a click whose down this pack took
     if (e->what != (u32)OP1F_DOWN && e->what != (u32)OP1F_DOWN_SHIFT) return 0;
