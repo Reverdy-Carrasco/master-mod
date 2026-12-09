@@ -1,5 +1,5 @@
 op1f picture 2
-size 36203
+size 37404
 from master.svg 36106 29edf750
 c 0 0 14567
 a 30
@@ -172,7 +172,40 @@ c 0 31648 2
 a 1
 8
 c 0 31650 51
-c 0 31702 3570
+c 0 31702 101
+a 1201
+>
+</g>
+<g id="shift_muted_ochre">
+<g >
+	<g>
+		<g>
+			<path fill="none" stroke="#29221D" stroke-width="2" stroke-linecap="square" d="M66.4,171.2c0,4.8,3.9,8.8,8.8,8.8h10.5
+				c4.8,0,8.8-3.9,8.8-8.8s-3.9-8.8-8.8-8.8h-10.5"/>
+			<path fill="none" stroke="#29221D" stroke-width="2" stroke-linecap="square" d="M85.7,162.5c4.8,0,8.8-3.9,8.8-8.8
+				s-3.9-8.8-8.8-8.8h-10.5c-4.8,0-8.8,3.9-8.8,8.8"/>
+		</g>
+	</g>
+	
+		<path fill="none" stroke="#29221D" stroke-width="2" stroke-linecap="square" d="
+		M31.4,155.5c0-5.9,4.8-10.5,10.7-10.5h6.8c5.9,0,10.7,4.6,10.7,10.5c0,4.8-2.4,7-7.5,9.9l-20.5,12.8v1.8h28"/>
+</g>
+</g>
+<g id="shift_muted_blue">
+<g >
+	<g>
+		<g>
+			<path fill="none" stroke="#0E1C26" stroke-width="2" stroke-linecap="square" d="M66.4,71.2c0,4.8,3.9,8.8,8.8,8.8h10.5
+				c4.8,0,8.8-3.9,8.8-8.8s-3.9-8.8-8.8-8.8h-10.5"/>
+			<path fill="none" stroke="#0E1C26" stroke-width="2" stroke-linecap="square" d="M85.7,62.5c4.8,0,8.8-3.9,8.8-8.8
+				s-3.9-8.8-8.8-8.8h-10.5c-4.8,0-8.8,3.9-8.8,8.8"/>
+		</g>
+	</g>
+	
+		<path fill="none" stroke="#0E1C26" stroke-width="2" stroke-linecap="square" d="
+		M31.4,55.5c0-5.9,4.8-10.5,10.7-10.5h6.8c5.9,0,10.7,4.6,10.7,10.5c0,4.8-2.4,7-7.5,9.9l-20.5,12.8V80h28"/>
+</g
+c 0 31803 3469
 a 1
  
 c 0 35272 16
