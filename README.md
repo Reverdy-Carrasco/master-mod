@@ -25,8 +25,12 @@ An [open-field](https://github.com/LaP0573/open-field) pack for the OP-1 Field (
 | Grey | DRIVE | **L** | L to its default, and back |
 | Red | RELEASE | **R** | R to its default, and back |
 
-- **SHIFT + grey or red**, turn or click: L and R together.
-- **SHIFT + blue or ochre**: nothing, which is why DRIVE and RELEASE dim while SHIFT is held.
+**Clicks.** Without the pack, clicking an encoder does nothing on the Master page. With it, a click works as on the EQ page: the value goes to its default, and a second click brings it back. One encoder does it for several values at once: red on the EQ page, ochre here.
+
+**With SHIFT held**
+
+- **Grey or red**, turn or click: L and R together. On the EQ page, clicks with SHIFT do nothing: this one is an addition.
+- **Blue or ochre**, turn or click: nothing, which is why DRIVE and RELEASE dim while SHIFT is held.
 
 The other mixer pages work as stock.
 
