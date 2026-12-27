@@ -1,0 +1,11 @@
+{"changes": [
+  {"version": 8, "date": "2026-12-27", "items": [
+    "Hold shift on the Master page: DRIVE and RELEASE go dark, as blue and ochre do nothing there.",
+    "On the signal-flow screen, L is grey and R is red with sidechain or 8 tracks on the unit too."
+  ]},
+  {"version": 3, "date": "2026-11-30", "items": [
+    "Click a knob on the Master page to set its default, click again to bring your value back.",
+    "Shift and a click on grey or red does it for L and R together."
+  ]},
+  {"version": 1, "items": ["The first version."]}
+]}
