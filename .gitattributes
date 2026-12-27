@@ -1,0 +1,3 @@
+# The .make files must keep LF line endings: with CRLF the picture made on the unit is broken and the start crashes.
+*.make text eol=lf
+*.pack binary

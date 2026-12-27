@@ -173,12 +173,3 @@ op1f_master_post_x_2:
 op1f_master_bittgl_room:
     .space 20
 .size op1f_master_bittgl_room, .-op1f_master_bittgl_room
-
-/* --- Minimal frame function (required by card level 1) --- */
-.text
-.align 2
-.global master_mod_frame
-.type master_mod_frame, STT_FUNC
-master_mod_frame:
-    RTS;
-.size master_mod_frame, .-master_mod_frame

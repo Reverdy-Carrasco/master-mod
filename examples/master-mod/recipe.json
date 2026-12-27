@@ -1,27 +1,29 @@
 {
-  "about": "master-output: port of the static LDR patch `master_final_v2` to a single open-field pack, with a custom master.svg carried as a picture. Fourteen places of the firmware (Master-page encoder remap + Shift-link, L/R post-makeup) plus the matching display. Version 3 adds the Master-page encoder clicks through an input function of level 2 (no place of the firmware): reset to default and back, as on the EQ page, with shift linking L and R. Note: the ???12 dBFS threshold change of master_final_v2 has been dropped since v2, the four drive stages now keep their stock ???6 dBFS threshold.",
+  "about": "The Master page's encoders remapped (blue DRIVE, ochre RELEASE, grey L, red R, shift linking L and R), L and R after the master compressor, and a master.svg to match: fourteen places of the firmware. Version 3 added the encoder clicks through an input function of level 2: to the default and back, as on the EQ page. Version 8: DRIVE's and RELEASE's digits go dark while shift is held on the Master page, and the signal-flow page's colours are set on whichever picture is loaded, so the pack carries no signalflow.svg and works beside sidechain and 8 tracks. The four drive stages keep the firmware's threshold of -6 dBFS.",
   "name": "master mod",
-  "version": 3,
+  "version": 8,
   "interface": 1,
   "build": "build_m1_master_mod",
   "sources": [
-    "examples/master-mod/master-mod.s", "examples/master-mod/master-mod.cpp",
+    "examples/master-mod/master-mod.s",
+    "examples/master-mod/master-mod.cpp",
     "examples/master-mod/master-mod-input.cpp",
     "examples/master-mod/master-mod_table.s",
     "examples/master-mod/master-mod_pictures.s",
     "examples/master-mod/master-mod_card.s"
   ],
-  "works_with": [{"name": "sidechain", "interface": 2, "needed": false}],
+  "works_with": [],
   "serves": [],
   "exports": [],
   "pictures": [
-    { "name": "master.svg",     "file": "examples/master-mod/master.svg.make" },
-    { "name": "signalflow.svg", "file": "examples/master-mod/signalflow.svg.make" }
+    {
+      "name": "master.svg",
+      "file": "examples/master-mod/master.svg.make"
+    }
   ],
   "card": {
     "level": 2,
     "frame": "master_mod_frame",
-    "pick": "master_mod_pick",
     "pictures": true,
     "input": "master_mod_input"
   },
