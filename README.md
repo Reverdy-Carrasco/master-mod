@@ -7,7 +7,6 @@ An [open-field](https://github.com/LaP0573/open-field) pack for the OP-1 Field (
 | | Without | With `master mod` |
 |---|---|---|
 | **Master page** | ![Stock Master page: faders on the left in blue and ochre, DRIVE and RELEASE on the right](docs/images/master-stock.png) | ![Master page with the pack: DRIVE in blue and RELEASE in ochre on the left, faders on the right in grey and red](docs/images/master-pack.png) |
-| **SHIFT held** | ![Stock Master page with SHIFT held: only SHIFT LOCK lights up](docs/images/shift-stock.png) | ![Master page with the pack and SHIFT held: the DRIVE and RELEASE digits are dimmed](docs/images/shift-pack.png) |
 | **Signal flow** (SHIFT + mixer) | ![Stock signal flow: master faders in blue and ochre](docs/images/signal-flow-stock.png) | ![Signal flow with the pack: master faders in grey and red](docs/images/signal-flow-pack.png) |
 
 *Version 8, captured in the op1emu emulator. The captures with the pack also have sidechain installed.*
